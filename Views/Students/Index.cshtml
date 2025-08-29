@@ -1,0 +1,19 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model IEnumerable<SchoolStudents.Models.Student>
+
+<h1>This is the index</h1>
+
+@foreach(var student in Model)
+{
+    <h3>@student.Name (Age: @student.Age)</h3>
+    <ul>
+        @foreach (var enrollment in student.Enrollments)
+        {
+            <li>@enrollment.Course.Title</li>
+        }
+    </ul>
+}
+
